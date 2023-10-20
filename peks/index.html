@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ihaspeks Stream Stats</title>
+    <title>IHasPeks Stream Stats</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&family=Roboto+Slab">
     <script src="https://kit.fontawesome.com/6824d55697.js" crossorigin="anonymous"></script>
     <style>
         body {
-            background: url('https://github.com/OfficiallySp/officiallysp.github.io/blob/761efd8038eb975cf014196f30078b8eaf79594b/assets/img/bg.png') no-repeat center center fixed;
+            background: url('https://raw.githubusercontent.com/OfficiallySp/officiallysp.github.io/main/assets/img/peksstatbg.png') no-repeat fixed;
             background-size: cover;
             color: #fff;
             font-family: 'Roboto', sans-serif;
@@ -17,8 +17,8 @@
             overflow-x: hidden;
 		}
 
-        .header {
-            background-color: rgba(255, 255, 255, 0.08);
+ .header {
+            background-color: rgba(255, 255, 255, 0.05);
             padding: 1px 10px;
             display: flex;
             justify-content: space-between;
@@ -44,13 +44,13 @@
         .dropdown-content a {
             margin: 0 10px;
             text-decoration: none;
-            color: #bbdefb;
+            color: #f8c471;
         }
 
         .dropdown-content {
             display: none;
             position: absolute;
-            background-color: #004225;
+            background-color: #cc9933;
             min-width: 160px;
             box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
             z-index: 1;
@@ -63,7 +63,7 @@
         }
 
         .dropdown-content a:hover {
-            background-color: #003015;
+            background-color: #cc9933;
         }
 
         .dropdown:hover .dropdown-content {
@@ -90,7 +90,7 @@
         h5,
         h6 {
             font-family: 'Roboto Slab', serif;
-            color: #ffab40;
+            color: #f8c471;
             padding-left: 15px;
         }
 
@@ -123,7 +123,7 @@
         }
 
         footer {
-            background-color: #6200ea;
+            background-color: #cc9933;
             padding: 2px;
             text-align: center;
             font-size: 14px;
@@ -172,55 +172,146 @@
     </style>
 </head>
 <script>
-    /* ... (Keep the existing timer script) ... */
-</script>
+    // Set the date and time for the countdown to end (e.g., "October 30, 2023 15:00:00")
+    var countDownDate = new Date("November 1, 2023 15:00:00").getTime();
 
+    // Update the count down every 1 second
+    var x = setInterval(function() {
+        var now = new Date().getTime();
+        var distance = countDownDate - now;
+
+        // Time calculations
+        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        // Output the result
+        document.getElementById("days").innerHTML = days;
+        document.getElementById("hours").innerHTML = hours;
+        document.getElementById("minutes").innerHTML = minutes;
+        document.getElementById("seconds").innerHTML = seconds;
+
+        // If the countdown is finished, display some text
+        if (distance < 0) {
+            clearInterval(x);
+            document.getElementById("timer").innerHTML = "Update is now due! Please wait";
+        }
+    }, 1000);
+</script>
 <body>
     <div class="header">
-        <h1>ihaspeks Stream Stats (2nd - 3rd October 2023)</h1>
+        <h1>IHasPeks Chatstats (September 2023)</h1>
+		<div id="timer">
+            <p>Next update in:</p>
+            <div class="time-unit">
+                <span id="days"></span>
+                <p class="time-label">Days</p>
+            </div>
+            <div class="time-unit">
+                <span id="hours"></span>
+                <p class="time-label">Hours</p>
+            </div>
+            <div class="time-unit">
+                <span id="minutes"></span>
+                <p class="time-label">Minutes</p>
+            </div>
+            <div class="time-unit">
+                <span id="seconds"></span>
+                <p class="time-label">Seconds</p>
+            </div>
+        </div>
         <div class="navbar">
             <div class="dropdown">
-                <a href="/stats/index.html">Latest</a>
+                <a href="/peks/index.html">Latest</a>
             </div>
-            <div class="dropdown">
+          <div class="dropdown">
                 <a href="#archive">Archives</a>
                 <div class="dropdown-content">
-                    <a href="november_2023.html">November 2023</a>
+                    <a href="sep22.html">September 2022</a>
+					<a href="oct22.html">October 2022</a>
+					<a href="nov22.html">November 2022</a>
+					<a href="dec22.html">December 2022</a>
+					<a href="jan23.html">January 2023</a>
+					<a href="feb23.html">Feburuary 2023</a>
+					<a href="mar23.html">March 2023</a>
+					<a href="apr23.html">April 2023</a>
+					<a href="may23.html">May 2023</a>
+					<a href="jun23.html">June 2023</a>
+					<a href="jul23.html">July 2023</a>
+					<a href="aug23.html">August 2023</a>
+				  <a href="sep23.html">September 2023</a>
                 </div>
             </div>
-            <div class="dropdown">
+          <div class="dropdown">
                 <a href="#special-events">Special Events</a>
                 <div class="dropdown-content">
-                    <a href="os2023.html">October Special 2023</a>
+                    <a href="22to23.html">Yearly Recap 2022-2023</a>
                 </div>
             </div>
             <div class="icons">
                 <a href="https://twitch.tv/ihaspeks" target="_blank" title="ihaspeks on Twitch">
                     <i class="fa-brands fa-twitch fa-2x"></i>
                 </a>
-                <a href="https://instagram.com/ihaspeks" target="_blank" title="ihaspeks on Instagram">
-                    <i class="fa-brands fa-instagram fa-2x"></i>
-                </a>
             </div>
         </div>
-        <div id="timer">
-            <!-- ... (Keep the timer content) ... -->
-        </div>
     </div>
-    <img src="../assets/ihaspekschat.png" alt="Chart Unavailable" />
-    <p>Chart showing first 50 users. Additional users are counted but displayed below in detail.</p>
+    <img src="../assets/img/peksstats/September/sept.png" alt="Chart Unavailable" />
     <h2>Detailed chat stats</h2>
     <p>Channel Mods are marked as <strong>bold</strong>. Bots are <em>italicised</em></p>
-    <ol>
-        <!-- Sample list (replace with actual data) -->
-        <li>username1: 500 messages</li>
-        <li><strong>modusername1</strong>: 450 messages</li>
-        <li><em>botname1</em>: 400 messages</li>
-        <!-- ... Add more list items ... -->
-    </ol>
+<ol>
+<li><strong>firewraith4</strong>: 1042 messages</li>
+<li>xhivix: 1031 messages</li>
+<li><strong>blobin_wobin</strong>: 969 messages</li>
+<li>shazanana: 868 messages</li>
+<li>fearlessfox_got_banned: 835 messages</li>
+<li>pskthresh: 831 messages</li>
+<li><em>MurphyAI</em>: 784 messages</li>
+<li>Roansas: 775 messages</li>
+<li>omega_rengar: 770 messages</li>
+<li><strong>muercielaga</strong>: 758 messages</li>
+<li>neodracon777: 701 messages</li>
+<li>00hio: 650 messages</li>
+<li>OfficiallySp: 548 messages</li>
+<li>shushan_tank: 492 messages</li>
+<li>ichwillnet: 472 messages</li>
+<li>Exokyh: 470 messages</li>
+<li><mark>IHasPeks</mark>: 467 messages</li>
+<li><em>Streamlabs</em>: 437 messages</li>
+<li>Keerwinn: 396 messages</li>
+<li>FlyinAssass1n: 381 messages</li>
+<li>jelemar: 369 messages</li>
+<li>teiva3: 360 messages</li>
+<li>Neestz: 329 messages</li>
+<li><strong>Flauenn</strong>: 260 messages</li>
+<li>hunt3rr_lol: 237 messages</li>
+<li>Honzik_58: 216 messages</li>
+<li><strong>SKGYorugo</strong>: 215 messages</li>
+<li>Masterflotse: 214 messages</li>
+<li>xxlockangelxx: 169 messages</li>
+<li>PeterPenetratorxD: 166 messages</li>
+<li>Kimmonkeli: 132 messages</li>
+<li>xaandilli: 126 messages</li>
+<li>CosmicTurtle2788: 81 messages</li>
+<li>dragon_shade: 76 messages</li>
+<li>princesstemperr: 71 messages</li>
+<li>HeyItsAnn_: 70 messages</li>
+<li>Xxxtemptiom: 66 messages</li>
+<li>D_r_a_g_o_n____: 65 messages</li>
+<li>sad_x_life: 64 messages</li>
+<li>simonthegamer44: 53 messages</li>
+<li>ShadeLady: 48 messages</li>
+<li>poppinzed: 47 messages</li>
+<li>astraguyt98c: 41 messages</li>
+<li>baron_cartek: 38 messages</li>
+<li>Zeig007: 36 messages</li>
+<li>cooometoflegends + lux_k + kieran_was_here and Shadowwsec: 34 messages each</li>
+<li>Ninjacya321: 33 messages</li>
+</ol>
+	<h4>18172 Total messages logged From 139 Participants</h4>
     <footer>
-        <p><a href="https://www.twitch.tv/ihaspeks">follow IHasPeks on Twitch</a></p>
-        <p>Statpage made with ❤️ by [YourName] ©️ 2023</p>
+        <p><a href="https://www.twitch.tv/ihaspeks">Follow IHasPeks on Twitch</a></p>
+        <p>Statpage made with ❤️ by Shane Pepperell (OfficiallySp) ©️ 2023</p>
     </footer>
 </body>
 
