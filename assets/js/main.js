@@ -223,7 +223,7 @@ const PROJECTS = {
   jumpking: { level: 1, name: "Jump King", url: "/pages/jumpking.html" },
   subathon: { level: 1, name: "Obliviosa Subathon", url: "https://obliviosasubathon.officiallysp.net/" },
   pyoro: { level: 2, name: "Bird & Beans", url: "https://pyoro.officiallysp.net/" },
-  opengp: { level: 3, name: "OpenGP", url: "https://opengp.officiallysp.net/" },
+  opengp: { level: 2, name: "OpenGP", url: "https://opengp.officiallysp.net/" },
   fixitinpost: { level: 3, name: "Fix It In Post", url: "/pages/fixitinpost.html", content: ["art", "audio"] },
   // Electron apps
   firefly: { level: 1, name: "Firefly", url: "https://dl.patchkit.net/d/1q4c72o1nqpvem9ugcz67/direct" },
