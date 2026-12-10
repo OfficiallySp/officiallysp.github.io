@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Classifiers | OfficiallySp</title>
+  <meta name="description" content="How OfficiallySp projects are labelled for AI use: three levels from 1 (written by hand) to 3 (built by AI), split by whether a person wrote or read every line of code." />
+  <meta name="author" content="Shane Pepperell" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://classifiers.officiallysp.net/" />
+  <meta property="og:title" content="AI Classifiers | OfficiallySp" />
+  <meta property="og:description" content="Three levels of AI involvement, from 1 (written by hand) to 3 (built by AI), and which OfficiallySp projects sit at each." />
+  <meta property="og:site_name" content="OfficiallySp" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="AI Classifiers | OfficiallySp" />
+  <meta name="twitter:description" content="Three levels of AI involvement, from 1 (written by hand) to 3 (built by AI)." />
+  <link rel="canonical" href="https://classifiers.officiallysp.net/" />
+  <!-- Absolute paths: this page is served both at classifiers.officiallysp.net/ and
+       officiallysp.net/classifiers/, and /assets/ resolves on the same deploy for both. -->
+  <link rel="stylesheet" href="/assets/css/design-tokens.css" />
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <script defer src="https://kit.fontawesome.com/8fc60a4d79.js" crossorigin="anonymous"></script>
+  <script defer src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1548903334937961" crossorigin="anonymous"></script>
+  <style>
+    .cls-hero {
+      padding: var(--space-20) 0 var(--space-12);
+      text-align: center;
+    }
+
+    .cls-narrow {
+      max-width: 780px;
+    }
+
+    .cls-wide {
+      max-width: 1040px;
+    }
+
+    .cls-eyebrow {
+      font-size: var(--text-sm);
+      font-weight: var(--font-semibold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent-hover);
+      margin-bottom: var(--space-3);
+    }
+
+    .cls-hero h1 {
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      line-height: 1.1;
+      margin-bottom: var(--space-6);
+      background: linear-gradient(to right, #ffffff, #b3b3b3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cls-lede {
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-3);
+    }
+
+    .cls-updated {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      margin: 0;
+    }
+
+    /* Spectrum strip */
+    .cls-scale {
+      margin-top: var(--space-12);
+    }
+
+    .cls-scale-ends {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      font-size: var(--text-xs);
+      font-weight: var(--font-semibold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-3);
+    }
+
+    .cls-scale-steps {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+
+    .cls-step {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      height: 100%;
+      padding: var(--space-3);
+      text-align: left;
+      background-color: var(--color-surface);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-top: 3px solid var(--ai);
+      border-radius: var(--border-radius);
+      color: var(--color-text-primary);
+      transition: background-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .cls-step:hover {
+      color: var(--color-text-primary);
+      background-color: var(--color-surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .cls-step-num {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      font-weight: var(--font-bold);
+      color: var(--ai);
+    }
+
+    .cls-step-name {
+      font-size: var(--text-sm);
+      font-weight: var(--font-medium);
+      line-height: var(--line-tight);
+    }
+
+    /* Sections */
+    .cls-section {
+      padding: var(--space-16) 0;
+    }
+
+    .cls-section--alt {
+      background-color: var(--color-bg-secondary);
+    }
+
+    .cls-section-head {
+      max-width: 680px;
+      margin: 0 auto var(--space-10);
+      text-align: center;
+    }
+
+    .cls-section-head h2 {
+      font-size: var(--text-3xl);
+      margin-bottom: var(--space-3);
+    }
+
+    .cls-section-head p {
+      margin: 0;
+    }
+
+    /* Level cards */
+    .cls-levels {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6);
+    }
+
+    .cls-level {
+      scroll-margin-top: var(--space-8);
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-6);
+      background-color: var(--color-surface);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 3px solid var(--ai);
+      border-radius: var(--border-radius-lg);
+    }
+
+    .cls-level:target {
+      box-shadow: 0 0 0 2px var(--ai);
+    }
+
+    .cls-level-head {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+
+    .cls-level-num {
+      font-family: var(--font-mono);
+      font-size: var(--text-3xl);
+      font-weight: var(--font-bold);
+      line-height: 1;
+      color: var(--ai);
+    }
+
+    .cls-level h3 {
+      font-size: var(--text-xl);
+      margin-bottom: var(--space-2);
+    }
+
+    .cls-level h3 i {
+      color: var(--ai);
+      font-size: 0.85em;
+      margin-right: var(--space-1);
+    }
+
+    .cls-level-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-1) var(--space-3);
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+    }
+
+    .cls-mode {
+      color: var(--ai);
+      font-weight: var(--font-semibold);
+    }
+
+    .cls-level-summary {
+      flex-grow: 1;
+      font-size: var(--text-sm);
+    }
+
+    .cls-roles {
+      display: grid;
+      gap: var(--space-2);
+      padding-top: var(--space-4);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .cls-roles div {
+      display: grid;
+      grid-template-columns: 5.5rem 1fr;
+      gap: var(--space-3);
+      font-size: var(--text-sm);
+    }
+
+    .cls-roles dt {
+      padding-top: 2px;
+      font-size: var(--text-xs);
+      font-weight: var(--font-semibold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+    }
+
+    .cls-roles dd {
+      color: var(--color-text-primary);
+    }
+
+    /* Content tag definitions */
+    .cls-tags {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+      gap: var(--space-4);
+    }
+
+    .cls-tag-card {
+      padding: var(--space-5);
+      background-color: var(--color-surface);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      border-radius: var(--border-radius-lg);
+    }
+
+    .cls-tag-card h3 {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-base);
+      margin-bottom: var(--space-2);
+    }
+
+    .cls-tag-card h3 i {
+      color: var(--color-text-secondary);
+    }
+
+    .cls-tag-card p {
+      font-size: var(--text-sm);
+      margin: 0;
+    }
+
+    /* Rules */
+    .cls-rules {
+      list-style: none;
+      counter-reset: rule;
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .cls-rules li {
+      counter-increment: rule;
+      position: relative;
+      padding: var(--space-5) var(--space-5) var(--space-5) calc(var(--space-5) + 2.75rem);
+      background-color: var(--color-surface);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--border-radius-lg);
+    }
+
+    .cls-rules li::before {
+      content: counter(rule);
+      position: absolute;
+      left: var(--space-5);
+      top: var(--space-5);
+      width: 1.75rem;
+      height: 1.75rem;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-size: var(--text-sm);
+      font-weight: var(--font-bold);
+      color: var(--color-accent-hover);
+      background-color: var(--color-accent-light);
+    }
+
+    .cls-rules h3 {
+      font-size: var(--text-base);
+      margin-bottom: var(--space-1);
+    }
+
+    .cls-rules p {
+      font-size: var(--text-sm);
+      margin: 0;
+    }
+
+    /* Project directory (rendered by assets/js/main.js) */
+    .ai-directory {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .ai-dir-group {
+      padding: var(--space-5);
+      background-color: var(--color-surface);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--border-radius-lg);
+    }
+
+    .ai-dir-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .ai-dir-count {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+
+    .ai-dir-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .ai-dir-list li {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .ai-dir-list a {
+      display: inline-block;
+      padding: var(--space-1) var(--space-3);
+      font-size: var(--text-sm);
+      color: var(--color-text-primary);
+      background-color: var(--color-bg-tertiary);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      transition: border-color var(--transition-fast);
+    }
+
+    .ai-dir-list a:hover {
+      color: var(--color-text-primary);
+      border-color: var(--ai, var(--color-accent));
+    }
+
+    @media (max-width: 899px) {
+      .cls-hero {
+        padding-top: var(--space-12);
+      }
+
+      .cls-section {
+        padding: var(--space-12) 0;
+      }
+
+      .cls-section-head h2 {
+        font-size: var(--text-2xl);
+      }
+
+      .cls-levels {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+  <a href="https://officiallysp.net" class="officiallysp-bar" aria-label="Part of OfficiallySp - More projects">
+    <span class="os-icon">◀</span>
+    <span class="os-accent">OfficiallySp.net</span>
+    <span>— More projects</span>
+  </a>
+
+  <main>
+    <header class="cls-hero">
+      <div class="container cls-narrow">
+        <p class="cls-eyebrow">AI transparency</p>
+        <h1>AI Classifiers</h1>
+        <p class="cls-lede">
+          Every project on OfficiallySp.net has a badge showing how much AI went into building it.
+          The three levels run from code written entirely by hand to projects built by AI,
+          and what separates them is who wrote the code and whether I read all of it.
+        </p>
+        <p class="cls-updated">Updated December 2026</p>
+      </div>
+
+      <div class="container cls-wide">
+        <nav class="cls-scale" aria-label="AI usage levels">
+          <div class="cls-scale-ends" aria-hidden="true">
+            <span>← Human writes the code</span>
+            <span>AI writes the code →</span>
+          </div>
+          <ol class="cls-scale-steps">
+            <li><a class="cls-step" href="#l1" style="--ai: var(--ai-l1);"><span class="cls-step-num">1</span><span class="cls-step-name">No AI</span></a></li>
+            <li><a class="cls-step" href="#l2" style="--ai: var(--ai-l2);"><span class="cls-step-num">2</span><span class="cls-step-name">AI-Assisted</span></a></li>
+            <li><a class="cls-step" href="#l3" style="--ai: var(--ai-l3);"><span class="cls-step-num">3</span><span class="cls-step-name">Fully Autonomous</span></a></li>
+          </ol>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Levels. Keep names and summaries in step with AI_LEVELS in assets/js/main.js. -->
+    <section class="cls-section cls-section--alt" aria-labelledby="levels-title">
+      <div class="container">
+        <div class="cls-section-head">
+          <h2 id="levels-title">The three levels</h2>
+          <p>
+            A level is about how the code was checked, not which tool wrote it. The question that splits 2
+            from 3 is simple: did I read all of the code before it shipped? Claude Code with every change
+            reviewed is level 2; Claude Code building something I only tested is level 3.
+          </p>
+        </div>
+
+        <div class="cls-levels">
+          <article class="cls-level" id="l1" style="--ai: var(--ai-l1);">
+            <div class="cls-level-head">
+              <span class="cls-level-num">1</span>
+              <div>
+                <h3><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> No AI</h3>
+                <div class="cls-level-meta"><span class="cls-mode">Written by hand</span><span data-ai-count="1"></span></div>
+              </div>
+            </div>
+            <p class="cls-level-summary">Written entirely by hand. No AI tools wrote, edited or suggested any of the code.</p>
+            <dl class="cls-roles">
+              <div><dt>AI</dt><dd>Not used</dd></div>
+              <div><dt>Me</dt><dd>Wrote every line</dd></div>
+              <div><dt>Oversight</dt><dd>Every line, since I wrote it</dd></div>
+              <div><dt>Tools</dt><dd>None</dd></div>
+            </dl>
+          </article>
+
+          <article class="cls-level" id="l2" style="--ai: var(--ai-l2);">
+            <div class="cls-level-head">
+              <span class="cls-level-num">2</span>
+              <div>
+                <h3><i class="fa-solid fa-handshake" aria-hidden="true"></i> AI-Assisted</h3>
+                <div class="cls-level-meta"><span class="cls-mode">Every line reviewed</span><span data-ai-count="2"></span></div>
+              </div>
+            </div>
+            <p class="cls-level-summary">
+              AI helped write it, anywhere from suggesting the next line to an agent building whole features,
+              but nothing shipped that I hadn't written or read myself.
+            </p>
+            <dl class="cls-roles">
+              <div><dt>AI</dt><dd>Suggests code, answers questions or writes features</dd></div>
+              <div><dt>Me</dt><dd>Write code, direct the AI and review every change</dd></div>
+              <div><dt>Oversight</dt><dd>Every line, before it ships</dd></div>
+              <div><dt>Tools</dt><dd>Copilot or Cursor autocomplete, chat assistants, agents like Claude Code</dd></div>
+            </dl>
+          </article>
+
+          <article class="cls-level" id="l3" style="--ai: var(--ai-l3);">
+            <div class="cls-level-head">
+              <span class="cls-level-num">3</span>
+              <div>
+                <h3><i class="fa-solid fa-robot" aria-hidden="true"></i> Fully Autonomous</h3>
+                <div class="cls-level-meta"><span class="cls-mode">Judged by the result</span><span data-ai-count="3"></span></div>
+              </div>
+            </div>
+            <p class="cls-level-summary">
+              AI wrote the code. I described what I wanted, tried the result and asked for changes until it
+              worked, without reading every line.
+            </p>
+            <dl class="cls-roles">
+              <div><dt>AI</dt><dd>Writes and fixes the code</dd></div>
+              <div><dt>Me</dt><dd>Describe the goal, test it and ask for changes</dd></div>
+              <div><dt>Oversight</dt><dd>The finished result, not the code</dd></div>
+              <div><dt>Tools</dt><dd>Claude Code or other agents left to run, app builders like Lovable or v0</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content tags. Keep in step with AI_CONTENT_TAGS in assets/js/main.js. -->
+    <section class="cls-section" aria-labelledby="content-title">
+      <div class="container">
+        <div class="cls-section-head">
+          <h2 id="content-title">Beyond the code</h2>
+          <p>
+            Levels only cover the code. If a project also ships AI-generated content, or uses an AI model
+            while you're using it, it gets one of these tags next to its badge.
+          </p>
+        </div>
+
+        <div class="cls-tags">
+          <div class="cls-tag-card">
+            <h3><i class="fa-solid fa-image" aria-hidden="true"></i> AI Art</h3>
+            <p>Images, sprites, textures, icons or video made with a generative model.</p>
+          </div>
+          <div class="cls-tag-card">
+            <h3><i class="fa-solid fa-music" aria-hidden="true"></i> AI Audio</h3>
+            <p>Music, sound effects or voices made with a generative model.</p>
+          </div>
+          <div class="cls-tag-card">
+            <h3><i class="fa-solid fa-align-left" aria-hidden="true"></i> AI Writing</h3>
+            <p>Text in the project itself, such as dialogue, descriptions or documentation, written by AI.</p>
+          </div>
+          <div class="cls-tag-card">
+            <h3><i class="fa-solid fa-microchip" aria-hidden="true"></i> Runtime AI</h3>
+            <p>The project calls an AI model while it runs, so some of what you see is generated live.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cls-section cls-section--alt" aria-labelledby="rules-title">
+      <div class="container cls-narrow">
+        <div class="cls-section-head">
+          <h2 id="rules-title">How ratings are set</h2>
+        </div>
+
+        <ol class="cls-rules">
+          <li>
+            <h3>Rated on how it was built</h3>
+            <p>
+              Each project gets one level for how it was first built. Later updates don't change it, so a
+              project built by AI stays at level 3 even if I've since edited it by hand.
+            </p>
+          </li>
+          <li>
+            <h3>Mixed projects take the highest level</h3>
+            <p>
+              If parts of a project were built in different ways, it gets the highest level that produced a
+              meaningful share of the shipped code.
+            </p>
+          </li>
+          <li>
+            <h3>Only generative AI counts</h3>
+            <p>
+              Linters, formatters, compilers, an editor's built-in refactoring and ordinary search don't
+              affect the level.
+            </p>
+          </li>
+          <li>
+            <h3>Still a work in progress</h3>
+            <p>Badges are updated as I add projects and re-check older ones against these levels.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cls-section" aria-labelledby="directory-title">
+      <div class="container">
+        <div class="cls-section-head">
+          <h2 id="directory-title">Every project, by level</h2>
+          <p>Every project from the homepage, grouped by level.</p>
+        </div>
+
+        <div class="ai-directory" id="ai-directory">
+          <noscript><p class="text-center">Turn on JavaScript to see the project list.</p></noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="/assets/js/main.js"></script>
+  <script>
+    ComponentLoader.load("/footer.html", "footer-container");
+  </script>
+</body>
+</html>

@@ -20,6 +20,20 @@
 [build]
   publish = "."
 
+# --- classifiers (AI usage levels page)
+# Unlike the projects below, this page lives in this repo (classifiers/index.html)
+# because it reads the same badge data as the project pages (assets/js/main.js).
+# Add classifiers.officiallysp.net as a domain alias on THIS Netlify site; this
+# rule then serves the page at the subdomain root. Only the root is rewritten, so
+# /assets/* and /footer.html on the subdomain still resolve to the shared files.
+# officiallysp.net/classifiers/ keeps working too (its canonical tag points at the
+# subdomain), so nothing breaks before DNS is in place.
+[[redirects]]
+  from = "https://classifiers.officiallysp.net/"
+  to = "/classifiers/"
+  status = 200
+  force = true
+
 # --- ascensionsims
 [[redirects]]
   from = "/ascensionsims/*"
