@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recordion - officiallysp.net</title>
+  <meta name="description" content="Recordion - a lightweight, hardware-accelerated game and desktop recorder for Windows with instant replay and H.264, HEVC and AV1 encoding." />
+  <link rel="stylesheet" href="../assets/css/theme.css" />
+  <script defer src="https://kit.fontawesome.com/8fc60a4d79.js" crossorigin="anonymous"></script>
+  <script defer src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1548903334937961" crossorigin="anonymous"></script>
+</head>
+
+<body class="flex flex-col min-h-screen">
+  <div id="navbar-container"></div>
+
+  <section class="project-header">
+    <div class="container">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h1 class="mb-6">Recordion</h1>
+          <p class="text-secondary mb-6">
+            A lightweight game and desktop recorder for Windows 11, in the spirit of ShadowPlay and Radeon ReLive. Always-on instant replay saved with a hotkey, crash-safe manual recording, and automatic game detection that files every clip under the game's name. Records game-only or system audio with an optional microphone track.
+          </p>
+          <p class="text-secondary mb-6">
+            Hardware encoding in H.264, HEVC and AV1 on AMD, NVIDIA and Intel GPUs, through a zero-copy pipeline where captured frames never touch the CPU. No process injection, so it's anti-cheat safe.
+          </p>
+          <div class="flex gap-4 flex-wrap">
+            <a href="https://github.com/OfficiallySp/recordion/releases/latest" class="btn btn-primary">Download</a>
+            <a href="https://github.com/OfficiallySp/recordion" class="btn btn-secondary">GitHub</a>
+          </div>
+        </div>
+        <div>
+          <div class="project-placeholder">
+            <i class="fa-solid fa-video" style="font-size: 8rem; color: var(--color-accent);"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-container"></div>
+
+  <script src="../assets/js/main.js"></script>
+  <script>
+    ComponentLoader.load("../navbar.html", "navbar-container");
+    ComponentLoader.load("../footer.html", "footer-container");
+  </script>
+</body>
+</html>
