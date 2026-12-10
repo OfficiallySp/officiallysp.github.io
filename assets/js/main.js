@@ -173,7 +173,7 @@ const AI_LEVELS = {
   },
   2: {
     name: "AI-Assisted",
-    icon: "fa-handshake",
+    icon: "fa-wand-magic-sparkles",
     summary: "AI helped write it, but I wrote or reviewed every line before it shipped.",
   },
   3: {
