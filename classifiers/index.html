@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AI Classifiers | OfficiallySp</title>
-  <meta name="description" content="How OfficiallySp projects are labelled for AI use: three levels from 1 (written by hand) to 3 (built by AI), split by whether a person wrote or read every line of code." />
+  <meta name="description" content="How projects are labelled for AI use" />
   <meta name="author" content="Shane Pepperell" />
   <meta name="robots" content="index, follow" />
   <meta property="og:type" content="website" />
@@ -404,9 +404,9 @@
         <p class="cls-eyebrow">AI transparency</p>
         <h1>AI Classifiers</h1>
         <p class="cls-lede">
-          Every project on OfficiallySp.net has a badge showing how much AI went into building it.
-          The three levels run from code written entirely by hand to projects built by AI,
-          and what separates them is who wrote the code and whether I read all of it.
+          Every project ive worked on has an AI Classification showing how much Arificial Intellegence went into building it.
+          Classifiers are used to determine the autonomy of a speficific project.
+          The three levels run from code written by hand to projects built by AI
         </p>
         <p class="cls-updated">Updated December 2026</p>
       </div>
@@ -414,8 +414,8 @@
       <div class="container cls-wide">
         <nav class="cls-scale" aria-label="AI usage levels">
           <div class="cls-scale-ends" aria-hidden="true">
-            <span>← Human writes the code</span>
-            <span>AI writes the code →</span>
+            <span>← Human written code</span>
+            <span>AI written code →</span>
           </div>
           <ol class="cls-scale-steps">
             <li><a class="cls-step" href="#l1" style="--ai: var(--ai-l1);"><span class="cls-step-num">1</span><span class="cls-step-name">No AI</span></a></li>
@@ -433,8 +433,8 @@
           <h2 id="levels-title">The three levels</h2>
           <p>
             A level is about how the code was checked, not which tool wrote it. The question that splits 2
-            from 3 is simple: did I read all of the code before it shipped? Claude Code with every change
-            reviewed is level 2; Claude Code building something I only tested is level 3.
+            from 3 is simple: did I read all of the code before it shipped? Claude Code with every diff change
+            reviewed is level 2; Claude Code building something I only tested is level 3 (Aka vibecoded).
           </p>
         </div>
 
@@ -444,10 +444,10 @@
               <span class="cls-level-num">1</span>
               <div>
                 <h3><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> No AI</h3>
-                <div class="cls-level-meta"><span class="cls-mode">Written by hand</span><span data-ai-count="1"></span></div>
+                <div class="cls-level-meta"><span class="cls-mode">Written without AI Tooling</span><span data-ai-count="1"></span></div>
               </div>
             </div>
-            <p class="cls-level-summary">Written entirely by hand. No AI tools wrote, edited or suggested any of the code.</p>
+            <p class="cls-level-summary">Written without AI with No AI tools used, AI has not edited but may have suggested some of the code through autocomplete.</p>
             <dl class="cls-roles">
               <div><dt>AI</dt><dd>Not used</dd></div>
               <div><dt>Me</dt><dd>Wrote every line</dd></div>
@@ -492,7 +492,7 @@
               <div><dt>AI</dt><dd>Writes and fixes the code</dd></div>
               <div><dt>Me</dt><dd>Describe the goal, test it and ask for changes</dd></div>
               <div><dt>Oversight</dt><dd>The finished result, not the code</dd></div>
-              <div><dt>Tools</dt><dd>Claude Code or other agents left to run, app builders like Lovable or v0</dd></div>
+              <div><dt>Tools</dt><dd>Claude Code or other agents left to run</dd></div>
             </dl>
           </article>
         </div>
